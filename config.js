@@ -102,16 +102,16 @@ window.GIFT_CONFIG = {
     title: "Bucket list",
     subtitle: "Our shared goals this New Year",
     items: [
-      "Have a picnic with homemade food",
-      "Take a spontaneous weekend trip",
-      "Cook dinner together from scratch",
-      "Recreate our first date",
-      "Thrift outfits for each other",
-      "Hike and camp together",
-      "Travel to a new country",
-      "Attend live concerts together",
-      "Sneak out for a late night drive",
-      "Dine at a fancy restaurant"
+      "Cook dinner together",
+      "Run a 5K together",
+      "Go on a trip to another province",
+      "Watch 10 theater movies together",
+      "Go to a live concert together",
+      "Take a new photobooth set",
+      "Have a sunset picnic by the beach",
+      "Go cafe hopping together",
+      "Celebrate our 1st anniversary",
+      "Pick outfits for each other"
     ]
   },
 

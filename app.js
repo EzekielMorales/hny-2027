@@ -2,7 +2,7 @@
   "use strict";
 
   const CFG = window.GIFT_CONFIG;
-  const STORAGE_KEY = "hny_2027_bucket_state_v1";
+  const STORAGE_KEY = "hny_2027_bucket_state_v2";
 
   let currentScreenId = "screen-printer";
   let currentSlide = 0;
