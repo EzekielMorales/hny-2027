@@ -5,7 +5,7 @@
 window.GIFT_CONFIG = {
   // Screen 2: Intro letter (printed receipt)
   intro: {
-    headingLine1: "Happy Newyear",
+    headingLine1: "Happy New Year",
     headingLine2: "My Love!",
     paragraphs: [
       "Before you open this, I just want to remind you how much you mean to me and how grateful I am for you. I put this together with so much love, hoping it brings a smile to your face as we welcome the new year.",
@@ -117,7 +117,7 @@ window.GIFT_CONFIG = {
 
   // Screen 7: Final Letter & Song (Bottom-right "7" tile)
   letter: {
-    title: "Happy New year, Milk!",
+    title: "Happy New Year, Milk!",
     subtitle: "play the song and read the letter",
     song: {
       artist: "John Legend",
