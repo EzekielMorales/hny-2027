@@ -55,29 +55,44 @@ window.GIFT_CONFIG = {
     subtitle: "my favorite photos from 2026",
     slides: [
       {
-        image: "assets/photo-1.svg",
-        caption: "Our latest photobooth photo, and also my favorite.",
-        alt: "Photobooth memory"
+        image: "assets/highlight-8.jpg",
+        caption: "So happy with your bouquet of white flowers.",
+        alt: "Happy holding white flowers"
       },
       {
-        image: "assets/photo-2.svg",
-        caption: "This is one of my favorite fancy monthsary dates with you",
-        alt: "Fancy monthsary date"
+        image: "assets/highlight-1.jpg",
+        caption: "Our black & white photobooth moment, always my favorite.",
+        alt: "Black and white photobooth heart photo"
       },
       {
-        image: "assets/photo-3.svg",
-        caption: "You surprised me with flowers on Girlfriend's Day.",
-        alt: "Flowers surprise on Girlfriend's Day"
+        image: "assets/highlight-2.jpg",
+        caption: "Silly faces and peace signs with my favorite person.",
+        alt: "Black and white photobooth silly faces"
       },
       {
-        image: "assets/photo-4.svg",
-        caption: "My first long ride with you",
-        alt: "First long ride together"
+        image: "assets/highlight-3.jpg",
+        caption: "Holding you close in our favorite sepia snapshot.",
+        alt: "Warm sepia photobooth hug"
       },
       {
-        image: "assets/photo-5.svg",
-        caption: "Our most recent monthsary, which was in December",
-        alt: "December monthsary memory"
+        image: "assets/highlight-4.jpg",
+        caption: "Exchanging gifts and laughing together.",
+        alt: "Exchanging gifts together"
+      },
+      {
+        image: "assets/highlight-5.jpg",
+        caption: "One of our late-night selfies I never get tired of.",
+        alt: "Late-night selfie together"
+      },
+      {
+        image: "assets/highlight-6.jpg",
+        caption: "Our tiring but super cute outdoor walk together.",
+        alt: "Outdoor walk selfie together"
+      },
+      {
+        image: "assets/highlight-7.jpg",
+        caption: "Your prettiest smile that always makes my day.",
+        alt: "Sweet smiling portrait"
       }
     ]
   },
