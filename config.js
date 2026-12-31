@@ -123,7 +123,7 @@ window.GIFT_CONFIG = {
       artist: "John Legend",
       title: "All of Me",
       youtubeId: "450p7goxZqg",
-      vinylCover: "assets/all-of-me-cover.png"
+      vinylCover: "assets/all-of-me-cover.jpg"
     },
     paragraphs: [
       "Happy New Year, Milk. Looking back on these past 7 months, I feel so lucky to have spent them with you. From our trip to Bangsaen Aquarium to all the movies, photobooths, walks, and silly moments in between, you always make every single day brighter just by being there.",
