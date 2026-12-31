@@ -268,9 +268,9 @@
             <p class="letter-subtitle" id="letterSubtitle">play the song and read the letter</p>
           </header>
 
-          <!-- Maroon player frame with YouTube embed & spinning vinyl -->
+          <!-- Maroon player frame with local MP3 player & spinning CD disc -->
           <div class="music-deck" id="musicDeck">
-            <div class="music-deck__vinyl-wrap" id="vinylToggle" role="button" tabindex="0" aria-label="Toggle vinyl animation">
+            <div class="music-deck__vinyl-wrap" id="vinylToggle" role="button" tabindex="0" aria-label="Play or pause song">
               <div class="vinyl-disc" id="vinylDisc">
                 <img class="vinyl-disc__photo" id="vinylLabel" src="assets/all-of-me-cover.jpg" alt="All of Me disc art" />
                 <div class="vinyl-disc__sheen"></div>
@@ -279,25 +279,39 @@
             </div>
 
             <div class="music-deck__player" id="playerBox">
-              <!-- Facade loads immediately; clicking plays real YouTube embed -->
-              <button class="yt-facade" id="ytFacade" type="button" aria-label="Play John Legend - All of Me">
-                <div class="yt-facade__top">
-                  <span class="yt-facade__badge">♪</span>
-                  <span class="yt-facade__meta">
-                    <strong id="songDisplayTitle">John Legend - All of Me</strong>
-                    <small>Tap to play song</small>
-                  </span>
+              <audio id="audioPlayer" preload="metadata" src="assets/all-of-me.mp3"></audio>
+
+              <div class="audio-card" id="audioCard">
+                <div class="audio-card__top">
+                  <strong id="songDisplayTitle">All of Me</strong>
+                  <small id="songArtistTag">John Legend</small>
                 </div>
-                <div class="yt-facade__center">
-                  <span class="yt-play-btn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8 5.5v13l11-6.5L8 5.5z" fill="currentColor" />
-                    </svg>
-                  </span>
+
+                <button
+                  class="audio-play-btn"
+                  id="audioPlayBtn"
+                  type="button"
+                  aria-label="Play song"
+                >
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.2v13.6L19 12 8 5.2z" fill="currentColor" />
+                  </svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                    <rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                  </svg>
+                </button>
+
+                <div class="audio-card__bottom">
+                  <div class="audio-progress" id="audioProgress" role="slider" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="audio-progress__fill" id="audioProgressFill"></div>
+                  </div>
+                  <div class="audio-times">
+                    <span id="audioCurrentTime">0:00</span>
+                    <span id="audioDuration">0:00</span>
+                  </div>
                 </div>
-                <div class="yt-facade__bottom" id="songArtistTag">John Legend</div>
-              </button>
-              <div class="yt-iframe-slot" id="ytIframeSlot" hidden></div>
+              </div>
             </div>
           </div>
 

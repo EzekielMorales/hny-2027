@@ -122,7 +122,7 @@ window.GIFT_CONFIG = {
     song: {
       artist: "John Legend",
       title: "All of Me",
-      youtubeId: "450p7goxZqg",
+      audioSrc: "assets/all-of-me.mp3",
       vinylCover: "assets/all-of-me-cover.jpg"
     },
     paragraphs: [

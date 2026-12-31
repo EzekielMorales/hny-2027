@@ -363,21 +363,16 @@
     }
     requestAnimationFrame(() => {
       applySerratedEdges();
-      if (targetId === "screen-letter") {
-        // Load real YouTube player directly when entering Screen 7 so iOS/Android
-        // play audio on a single genuine tap inside the iframe.
-        mountYouTubeEmbed();
-        if (!letterTyped) {
-          letterTyped = true;
-          const body = document.getElementById("letterBody");
-          const sig = document.getElementById("letterSignature");
-          sig.textContent = CFG.letter.signature;
-          sig.classList.remove("letter-signature--visible");
-          typeParagraphs(body, CFG.letter.paragraphs, 14, () => {
-            sig.classList.add("letter-signature--visible");
-            applySerratedEdges();
-          });
-        }
+      if (targetId === "screen-letter" && !letterTyped) {
+        letterTyped = true;
+        const body = document.getElementById("letterBody");
+        const sig = document.getElementById("letterSignature");
+        sig.textContent = CFG.letter.signature;
+        sig.classList.remove("letter-signature--visible");
+        typeParagraphs(body, CFG.letter.paragraphs, 14, () => {
+          sig.classList.add("letter-signature--visible");
+          applySerratedEdges();
+        });
       }
     });
   }
@@ -450,9 +445,13 @@
     // Letter & Song
     document.getElementById("letterTitle").textContent = CFG.letter.title;
     document.getElementById("letterSubtitle").textContent = CFG.letter.subtitle;
-    document.getElementById("songDisplayTitle").textContent = `${CFG.letter.song.artist} - ${CFG.letter.song.title}`;
+    document.getElementById("songDisplayTitle").textContent = CFG.letter.song.title;
     document.getElementById("songArtistTag").textContent = CFG.letter.song.artist;
     document.getElementById("vinylLabel").src = CFG.letter.song.vinylCover;
+    const audioEl = document.getElementById("audioPlayer");
+    if (audioEl && CFG.letter.song.audioSrc) {
+      audioEl.src = CFG.letter.song.audioSrc;
+    }
   }
 
   /* =========================
@@ -694,65 +693,98 @@
   }
 
   /* =========================
-     8. MUSIC DECK / YOUTUBE EMBED + VINYL
+     8. MUSIC DECK / LOCAL MP3 PLAYER + CD DISC
      ========================= */
-  let ytMounted = false;
-
-  function mountYouTubeEmbed(forceAutoplay = false) {
-    const deck = document.getElementById("musicDeck");
-    const facade = document.getElementById("ytFacade");
-    const slot = document.getElementById("ytIframeSlot");
-    if (!deck || !facade || !slot) return;
-    if (ytMounted && !forceAutoplay) return;
-
-    const id = encodeURIComponent(CFG.letter.song.youtubeId);
-    const params = forceAutoplay
-      ? "autoplay=1&playsinline=1&rel=0&modestbranding=1"
-      : "playsinline=1&rel=0&modestbranding=1";
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
-    iframe.title = `${CFG.letter.song.artist} - ${CFG.letter.song.title}`;
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-    iframe.setAttribute("playsinline", "1");
-
-    facade.hidden = true;
-    slot.hidden = false;
-    slot.innerHTML = "";
-    slot.appendChild(iframe);
-    ytMounted = true;
-    if (forceAutoplay) deck.classList.add("is-playing");
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
   }
 
-  function resetYouTubeEmbed() {
+  function resetAudioPlayer() {
     const deck = document.getElementById("musicDeck");
-    const facade = document.getElementById("ytFacade");
-    const slot = document.getElementById("ytIframeSlot");
-    if (slot) {
-      slot.innerHTML = "";
-      slot.hidden = true;
+    const audio = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("audioPlayBtn");
+    const fill = document.getElementById("audioProgressFill");
+    const curEl = document.getElementById("audioCurrentTime");
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
     }
-    if (facade) facade.hidden = false;
     if (deck) deck.classList.remove("is-playing");
-    ytMounted = false;
+    if (playBtn) playBtn.setAttribute("aria-label", "Play song");
+    if (fill) fill.style.width = "0%";
+    if (curEl) curEl.textContent = "0:00";
   }
 
   function initMusicDeck() {
     const deck = document.getElementById("musicDeck");
-    const facade = document.getElementById("ytFacade");
+    const audio = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("audioPlayBtn");
     const vinylToggle = document.getElementById("vinylToggle");
+    const progress = document.getElementById("audioProgress");
+    const fill = document.getElementById("audioProgressFill");
+    const curEl = document.getElementById("audioCurrentTime");
+    const durEl = document.getElementById("audioDuration");
 
-    facade.addEventListener("click", () => {
-      mountYouTubeEmbed(true);
-    });
+    if (!audio || !playBtn) return;
 
-    const toggleSpin = () => deck.classList.toggle("is-playing");
-    vinylToggle.addEventListener("click", toggleSpin);
+    const togglePlay = () => {
+      if (audio.paused) {
+        audio.play().catch(() => {
+          // Playback blocked by browser — leave UI paused
+          deck.classList.remove("is-playing");
+        });
+      } else {
+        audio.pause();
+      }
+    };
+
+    playBtn.addEventListener("click", togglePlay);
+    vinylToggle.addEventListener("click", togglePlay);
     vinylToggle.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggleSpin();
+        togglePlay();
       }
+    });
+
+    audio.addEventListener("play", () => {
+      deck.classList.add("is-playing");
+      playBtn.setAttribute("aria-label", "Pause song");
+    });
+
+    audio.addEventListener("pause", () => {
+      deck.classList.remove("is-playing");
+      playBtn.setAttribute("aria-label", "Play song");
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      durEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      fill.style.width = `${pct.toFixed(2)}%`;
+      curEl.textContent = formatTime(audio.currentTime);
+      progress.setAttribute("aria-valuenow", String(Math.round(pct)));
+    });
+
+    audio.addEventListener("ended", () => {
+      deck.classList.remove("is-playing");
+      playBtn.setAttribute("aria-label", "Play song");
+      fill.style.width = "0%";
+      curEl.textContent = "0:00";
+    });
+
+    // Seek on tap/click along the progress bar
+    progress.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progress.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
     });
   }
 
@@ -819,8 +851,8 @@
         // Reset Highlights carousel back to slide 1
         renderSlide(0, false);
 
-        // Reset YouTube player & spinning disc
-        resetYouTubeEmbed();
+        // Reset local MP3 player & spinning disc
+        resetAudioPlayer();
 
         // Reset Screen 1 printer pane & replay slide-down animation
         document.getElementById("pane-intro").classList.remove("printer-pane--active");

@@ -1014,115 +1014,123 @@ button,
   margin: 16px 0 4px;
 }
 
-.yt-facade {
+.audio-card {
   position: relative;
-  appearance: none;
-  border: none;
   width: 100%;
   height: 100%;
-  padding: 10px 12px;
+  padding: 9px 11px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: stretch;
-  text-align: left;
-  cursor: pointer;
   color: #fff;
   background:
-    linear-gradient(180deg, rgba(12, 3, 5, 0.52) 0%, rgba(12, 3, 5, 0.08) 50%, rgba(12, 3, 5, 0.52) 100%),
+    linear-gradient(180deg, rgba(16, 4, 6, 0.56) 0%, rgba(16, 4, 6, 0.1) 48%, rgba(16, 4, 6, 0.68) 100%),
     url("assets/all-of-me-cover.jpg") center / cover no-repeat;
 }
 
-.yt-facade__top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.yt-facade__badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(252, 229, 207, 0.22);
-  color: var(--cream);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.yt-facade__meta {
+.audio-card__top {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  line-height: 1.15;
 }
 
-.yt-facade__meta strong {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 11px;
+.audio-card__top strong {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
   font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--cream);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
-.yt-facade__meta small {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.audio-card__top small {
+  font-family: var(--font-mono);
   font-size: 9.5px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(252, 229, 207, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
-.yt-facade__center {
+.audio-play-btn {
+  appearance: none;
+  border: 2px solid var(--cream);
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(94, 23, 29, 0.84);
+  color: var(--cream);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-}
-
-.yt-play-btn {
-  width: 50px;
-  height: 36px;
-  border-radius: 9px;
-  background: #e12222;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
   transition: transform 0.2s var(--ease-spring), background 0.2s ease;
 }
 
-.yt-facade:hover .yt-play-btn {
-  transform: scale(1.08);
-  background: #e12828;
+.audio-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(114, 28, 35, 0.94);
 }
 
-.yt-play-btn svg {
+.audio-play-btn:active {
+  transform: translate(-50%, -50%) scale(0.93);
+}
+
+.audio-play-btn svg {
   width: 22px;
   height: 22px;
 }
 
-.yt-facade__bottom {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+.audio-play-btn .icon-pause {
+  display: none;
 }
 
-.yt-iframe-slot {
-  width: 100%;
-  height: 100%;
+.music-deck.is-playing .audio-play-btn .icon-play {
+  display: none;
 }
 
-.yt-iframe-slot iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
+.music-deck.is-playing .audio-play-btn .icon-pause {
   display: block;
+}
+
+.audio-card__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.audio-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(252, 229, 207, 0.32);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.audio-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cream);
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.audio-times {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(252, 229, 207, 0.9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .music-deck__vinyl-wrap {
