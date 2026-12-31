@@ -874,8 +874,8 @@ body {
   cursor: pointer;
   color: #fff;
   background:
-    linear-gradient(180deg, rgba(12, 3, 5, 0.6) 0%, rgba(12, 3, 5, 0.22) 50%, rgba(12, 3, 5, 0.72) 100%),
-    radial-gradient(circle at 30% 30%, #8f2d34 0%, #3b1015 68%, #1d0709 100%);
+    linear-gradient(180deg, rgba(12, 3, 5, 0.56) 0%, rgba(12, 3, 5, 0.12) 48%, rgba(12, 3, 5, 0.58) 100%),
+    url("assets/all-of-me-cover.png") center / cover no-repeat;
 }
 
 .yt-facade__top {

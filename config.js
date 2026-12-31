@@ -117,19 +117,19 @@ window.GIFT_CONFIG = {
 
   // Screen 7: Final Letter & Song (Bottom-right "7" tile)
   letter: {
-    title: "Happy New year, My love!",
+    title: "Happy New year, Milk!",
     subtitle: "play the song and read the letter",
     song: {
-      artist: "Bruno Major",
-      title: "Nothing",
-      youtubeId: "ucRVDoFkcxc",
-      vinylCover: "assets/vinyl-cover.svg"
+      artist: "John Legend",
+      title: "All of Me",
+      youtubeId: "450p7goxZqg",
+      vinylCover: "assets/all-of-me-cover.png"
     },
     paragraphs: [
-      "Happy New Year, my love. Looking back on this past year, I feel so lucky to have spent it with you. Even with the distance between us, you always find a way to make me feel close to you and deeply loved. Thank you for being my safe place, my favorite person to talk to, and the sweetest part of every single day.",
-      "As we step into 2027, my biggest wish is to make even more memories with you. I cannot wait for more late-night calls, more songs shared, and all the little moments we will get to experience together. No matter what this new year brings, I am just so happy that I get to face it with you by my side.",
-      "I am also so proud of everything you have done this year, and I will always be here cheering for you in everything you do next. I promise to keep loving you with my whole heart, through the good days and the hard ones. Here is to us, to a brighter year ahead, and to falling in love with you all over again every day. I love you so much."
+      "Happy New Year, Milk. Looking back on these past 7 months, I feel so lucky to have spent them with you. From our trip to Bangsaen Aquarium to all the movies, photobooths, walks, and silly moments in between, you always make every single day brighter just by being there.",
+      "As we step into 2027, my biggest wish is to make even more memories with you. I cannot wait to cook together, finish that 5K run, travel to new places, catch concerts, and watch 10 more movies in theaters side by side. Whatever this new year brings, I am just so happy I get to face it with you.",
+      "Thank you for being my safe place, my favorite person to laugh with, and the sweetest part of my days. I promise to keep loving you with my whole heart, through the good days and the hard ones. Here is to us, to a brighter year ahead, and to falling in love with you all over again every day. I love you so much, luk na auan."
     ],
-    signature: "Love, Fatima May"
+    signature: "Always yours ♥"
   }
 };
