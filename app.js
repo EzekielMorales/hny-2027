@@ -489,9 +489,22 @@
     applySerratedEdges();
 
     let resizeRaf = null;
-    window.addEventListener("resize", () => {
+    const scheduleEdges = () => {
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(applySerratedEdges);
-    });
+    };
+
+    window.addEventListener("resize", scheduleEdges);
+
+    // Keep jagged edges perfectly synced whenever card content grows (e.g. typewriter lines)
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(scheduleEdges);
+      document.querySelectorAll(".receipt").forEach((el) => ro.observe(el));
+    }
+
+    // Re-sync after web fonts finish loading
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleEdges);
+    }
   });
 })();
