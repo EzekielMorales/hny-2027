@@ -363,16 +363,21 @@
     }
     requestAnimationFrame(() => {
       applySerratedEdges();
-      if (targetId === "screen-letter" && !letterTyped) {
-        letterTyped = true;
-        const body = document.getElementById("letterBody");
-        const sig = document.getElementById("letterSignature");
-        sig.textContent = CFG.letter.signature;
-        sig.classList.remove("letter-signature--visible");
-        typeParagraphs(body, CFG.letter.paragraphs, 14, () => {
-          sig.classList.add("letter-signature--visible");
-          applySerratedEdges();
-        });
+      if (targetId === "screen-letter") {
+        // Load real YouTube player directly when entering Screen 7 so iOS/Android
+        // play audio on a single genuine tap inside the iframe.
+        mountYouTubeEmbed();
+        if (!letterTyped) {
+          letterTyped = true;
+          const body = document.getElementById("letterBody");
+          const sig = document.getElementById("letterSignature");
+          sig.textContent = CFG.letter.signature;
+          sig.classList.remove("letter-signature--visible");
+          typeParagraphs(body, CFG.letter.paragraphs, 14, () => {
+            sig.classList.add("letter-signature--visible");
+            applySerratedEdges();
+          });
+        }
       }
     });
   }
@@ -691,25 +696,54 @@
   /* =========================
      8. MUSIC DECK / YOUTUBE EMBED + VINYL
      ========================= */
-  function initMusicDeck() {
+  let ytMounted = false;
+
+  function mountYouTubeEmbed(forceAutoplay = false) {
     const deck = document.getElementById("musicDeck");
     const facade = document.getElementById("ytFacade");
     const slot = document.getElementById("ytIframeSlot");
+    if (!deck || !facade || !slot) return;
+    if (ytMounted && !forceAutoplay) return;
+
+    const id = encodeURIComponent(CFG.letter.song.youtubeId);
+    const params = forceAutoplay
+      ? "autoplay=1&playsinline=1&rel=0&modestbranding=1"
+      : "playsinline=1&rel=0&modestbranding=1";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${id}?${params}`;
+    iframe.title = `${CFG.letter.song.artist} - ${CFG.letter.song.title}`;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.setAttribute("playsinline", "1");
+
+    facade.hidden = true;
+    slot.hidden = false;
+    slot.innerHTML = "";
+    slot.appendChild(iframe);
+    ytMounted = true;
+    if (forceAutoplay) deck.classList.add("is-playing");
+  }
+
+  function resetYouTubeEmbed() {
+    const deck = document.getElementById("musicDeck");
+    const facade = document.getElementById("ytFacade");
+    const slot = document.getElementById("ytIframeSlot");
+    if (slot) {
+      slot.innerHTML = "";
+      slot.hidden = true;
+    }
+    if (facade) facade.hidden = false;
+    if (deck) deck.classList.remove("is-playing");
+    ytMounted = false;
+  }
+
+  function initMusicDeck() {
+    const deck = document.getElementById("musicDeck");
+    const facade = document.getElementById("ytFacade");
     const vinylToggle = document.getElementById("vinylToggle");
 
     facade.addEventListener("click", () => {
-      const id = encodeURIComponent(CFG.letter.song.youtubeId);
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
-      iframe.title = `${CFG.letter.song.artist} - ${CFG.letter.song.title}`;
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      iframe.allowFullscreen = true;
-
-      facade.hidden = true;
-      slot.hidden = false;
-      slot.innerHTML = "";
-      slot.appendChild(iframe);
-      deck.classList.add("is-playing");
+      mountYouTubeEmbed(true);
     });
 
     const toggleSpin = () => deck.classList.toggle("is-playing");
@@ -758,10 +792,37 @@
       });
     });
 
-    // Hub replay button -> Very first screen (happy new year printer receipt)
+    // Hub replay button -> Full clean reset to very first screen (no saved session state)
     const btnBackToStart = document.getElementById("btnBackToStart");
     if (btnBackToStart) {
       btnBackToStart.addEventListener("click", () => {
+        stopTyping();
+
+        // Clear saved bucket list state & re-render fresh
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+        renderBucketList();
+
+        // Reset typewriter flags & text containers so both letters re-type fresh
+        introTyped = false;
+        letterTyped = false;
+        const introBody = document.getElementById("introBody");
+        const letterBody = document.getElementById("letterBody");
+        const letterSig = document.getElementById("letterSignature");
+        if (introBody) introBody.innerHTML = "";
+        if (letterBody) letterBody.innerHTML = "";
+        if (letterSig) letterSig.classList.remove("letter-signature--visible");
+
+        // Reset Highlights carousel back to slide 1
+        renderSlide(0, false);
+
+        // Reset YouTube player & spinning disc
+        resetYouTubeEmbed();
+
+        // Reset Screen 1 printer pane & replay slide-down animation
         document.getElementById("pane-intro").classList.remove("printer-pane--active");
         document.getElementById("pane-cover").classList.add("printer-pane--active");
         const printerWrap = document.getElementById("printerReceiptWrap");
@@ -770,6 +831,7 @@
           void printerWrap.offsetHeight;
           printerWrap.style.animation = "";
         }
+
         showScreen("screen-printer");
       });
     }

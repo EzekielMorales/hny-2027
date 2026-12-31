@@ -1015,6 +1015,7 @@ button,
 }
 
 .yt-facade {
+  position: relative;
   appearance: none;
   border: none;
   width: 100%;
@@ -1023,6 +1024,7 @@ button,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: stretch;
   text-align: left;
   cursor: pointer;
   color: #fff;
@@ -1073,21 +1075,24 @@ button,
 }
 
 .yt-facade__center {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 .yt-play-btn {
-  width: 48px;
-  height: 34px;
+  width: 50px;
+  height: 36px;
   border-radius: 9px;
-  background: #c82222;
+  background: #e12222;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
   transition: transform 0.2s var(--ease-spring), background 0.2s ease;
 }
 
