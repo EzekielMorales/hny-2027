@@ -196,6 +196,7 @@ button,
 }
 
 .receipt-shadow--printer {
+  filter: none;
   transform: translateY(-102%);
   animation: printSlideDown 1.15s var(--ease-out-expo) 0.2s forwards;
 }
