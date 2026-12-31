@@ -32,19 +32,19 @@ window.GIFT_CONFIG = {
     soundtrackTitle: "OUR TOP THREE SOUNDTRACK OF THE YEAR 2026",
     tracks: [
       {
-        artist: "Daniel Caesar",
-        cover: "assets/cover-daniel.svg",
-        alt: "Daniel Caesar monochrome cover art"
+        artist: "BLVCKHEART",
+        cover: "assets/cover-blvckheart.jpg",
+        alt: "BLVCKHEART cover art"
       },
       {
-        artist: "Frank Ocean",
-        cover: "assets/cover-frank.svg",
-        alt: "Frank Ocean Blond monochrome cover art"
+        artist: "YOUNGOHM",
+        cover: "assets/cover-youngohm.jpg",
+        alt: "YOUNGOHM cover art"
       },
       {
-        artist: "The Weeknd",
-        cover: "assets/cover-weeknd.svg",
-        alt: "The Weeknd monochrome cover art"
+        artist: "ILLSLICK",
+        cover: "assets/cover-illslick.png",
+        alt: "ILLSLICK cover art"
       }
     ]
   },
