@@ -254,13 +254,16 @@ button,
   padding: 12px 0 8px;
 }
 
-.hny-svg {
+.hny-art {
   width: 100%;
-  max-width: 300px;
+  max-width: 268px;
   height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
   opacity: 0;
   transform: scale(0.95);
-  animation: revealArtwork 0.7s var(--ease-out-expo) 0.95s forwards;
+  animation: revealArtwork 0.7s var(--ease-out-expo) 0.9s forwards;
 }
 
 @keyframes revealArtwork {
