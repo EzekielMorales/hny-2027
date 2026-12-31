@@ -603,6 +603,81 @@ button,
   background: var(--cream);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 14px rgba(94, 23, 29, 0.2);
+}
+
+.stat-card:active {
+  transform: scale(0.95);
+}
+
+.stat-card.is-popped {
+  animation: cardBounce 0.38s var(--ease-spring);
+}
+
+@keyframes cardBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.93); }
+  75% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* =========================
+   EASTER EGG RAIN LAYER (Wrapped)
+   ========================= */
+.rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.rain-drop {
+  position: fixed;
+  top: -56px;
+  left: var(--x, 50%);
+  font-size: var(--size, 28px);
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: rainFall var(--dur, 2.4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+}
+
+.rain-drop--seven {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--cream);
+  -webkit-text-stroke: 1.5px var(--maroon);
+  text-shadow: 0 3px 0 rgba(94, 23, 29, 0.45);
+}
+
+.rain-drop--doom {
+  width: var(--size, 36px);
+  height: var(--size, 36px);
+}
+
+@keyframes rainFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(var(--r0, 0deg)) scale(0.85);
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 108vh, 0) rotate(var(--r1, 220deg)) scale(1.05);
+  }
 }
 
 .stat-card__header {

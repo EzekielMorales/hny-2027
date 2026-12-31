@@ -395,13 +395,29 @@
     const statsWrap = document.getElementById("wrappedStats");
     statsWrap.innerHTML = CFG.wrapped.stats
       .map(
-        (s) => `
-      <div class="stat-card">
+        (s, idx) => `
+      <div class="stat-card" role="button" tabindex="0" data-stat-idx="${idx}" title="Tap me!">
         <div class="stat-card__header">${escapeHtml(s.label)}</div>
         <div class="stat-card__value">${escapeHtml(s.value)}</div>
       </div>`
       )
       .join("");
+
+    statsWrap.querySelectorAll(".stat-card").forEach((card) => {
+      const trigger = () => {
+        card.classList.remove("is-popped");
+        void card.offsetWidth;
+        card.classList.add("is-popped");
+        spawnWrappedRain(Number(card.dataset.statIdx));
+      };
+      card.addEventListener("click", trigger);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
 
     document.getElementById("soundtrackTitle").textContent = CFG.wrapped.soundtrackTitle;
     const tracksWrap = document.getElementById("soundtrackTracks");
@@ -432,6 +448,96 @@
     document.getElementById("songDisplayTitle").textContent = `${CFG.letter.song.artist} - ${CFG.letter.song.title}`;
     document.getElementById("songArtistTag").textContent = CFG.letter.song.artist;
     document.getElementById("vinylLabel").src = CFG.letter.song.vinylCover;
+  }
+
+  /* =========================
+     5B. WRAPPED STAT RAIN GIMMICKS
+     ========================= */
+  const DOOM_SVG = `
+    <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+      <!-- Green cloak hood -->
+      <path d="M10 40 C10 14, 22 4, 32 4 C42 4, 54 14, 54 40 L58 58 C48 62, 16 62, 6 58 Z" fill="#1e6b3a" stroke="#0d3b1e" stroke-width="2.5"/>
+      <!-- Hood inner shadow -->
+      <path d="M18 38 C18 18, 25 11, 32 11 C39 11, 46 18, 46 38 L44 50 C36 53, 28 53, 20 50 Z" fill="#0e2a17"/>
+      <!-- Silver Doctor Doom metal mask -->
+      <path d="M21 22 C21 17, 43 17, 43 22 L44 40 C44 46, 38 51, 32 51 C26 51, 20 46, 20 40 Z" fill="#c7d0d6" stroke="#536068" stroke-width="1.8"/>
+      <!-- Brow ridge -->
+      <path d="M21 27 L32 30 L43 27" fill="none" stroke="#6d7b85" stroke-width="2"/>
+      <!-- Glowing eyes -->
+      <ellipse cx="26.5" cy="32" rx="3" ry="1.8" fill="#6cff91"/>
+      <ellipse cx="37.5" cy="32" rx="3" ry="1.8" fill="#6cff91"/>
+      <!-- Metallic mouth grille -->
+      <rect x="25" y="39" width="14" height="8" rx="2" fill="#8b969e" stroke="#485258" stroke-width="1.2"/>
+      <line x1="28.5" y1="39" x2="28.5" y2="47" stroke="#30383d" stroke-width="1.3"/>
+      <line x1="32" y1="39" x2="32" y2="47" stroke="#30383d" stroke-width="1.3"/>
+      <line x1="35.5" y1="39" x2="35.5" y2="47" stroke="#30383d" stroke-width="1.3"/>
+      <!-- Gold clasp -->
+      <circle cx="19" cy="54" r="3.5" fill="#d9a63a" stroke="#6e4e11" stroke-width="1"/>
+      <circle cx="45" cy="54" r="3.5" fill="#d9a63a" stroke="#6e4e11" stroke-width="1"/>
+    </svg>
+  `;
+
+  function getRainLayer() {
+    let layer = document.getElementById("rainLayer");
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "rainLayer";
+      layer.className = "rain-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+
+  function spawnWrappedRain(statIdx) {
+    const layer = getRainLayer();
+    const count = 26;
+
+    const presets = {
+      0: { items: ["7", "7", "7", "✨", "💛"], className: "rain-drop--seven" },
+      1: { items: ["🐠", "🐟", "🪼", "🐢", "🐙", "🦈", "🐚", "🫧"], className: "" },
+      2: { items: ["🐷", "🐽", "🐖", "💕", "💗"], className: "" },
+      3: { items: ["DOOM", "DOOM", "DOOM", "💚", "⚡"], className: "rain-drop--doom" }
+    };
+
+    const preset = presets[statIdx] || presets[0];
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      const token = preset.items[Math.floor(Math.random() * preset.items.length)];
+      el.className = "rain-drop";
+
+      if (token === "DOOM") {
+        el.classList.add("rain-drop--doom");
+        el.innerHTML = DOOM_SVG;
+        el.style.setProperty("--size", `${34 + Math.random() * 20}px`);
+      } else {
+        if (token === "7") {
+          el.classList.add("rain-drop--seven");
+          el.style.setProperty("--size", `${28 + Math.random() * 22}px`);
+        } else {
+          el.style.setProperty("--size", `${24 + Math.random() * 18}px`);
+        }
+        el.textContent = token;
+      }
+
+      const x = Math.random() * 94 + 2;
+      const delay = Math.random() * 0.85;
+      const dur = 1.9 + Math.random() * 1.45;
+      const drift = (Math.random() - 0.5) * 90;
+      const r0 = (Math.random() - 0.5) * 40;
+      const r1 = r0 + (Math.random() - 0.5) * 260;
+
+      el.style.setProperty("--x", `${x.toFixed(1)}%`);
+      el.style.setProperty("--delay", `${delay.toFixed(2)}s`);
+      el.style.setProperty("--dur", `${dur.toFixed(2)}s`);
+      el.style.setProperty("--drift", `${drift.toFixed(0)}px`);
+      el.style.setProperty("--r0", `${r0.toFixed(0)}deg`);
+      el.style.setProperty("--r1", `${r1.toFixed(0)}deg`);
+
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), (delay + dur + 0.15) * 1000);
+    }
   }
 
   function escapeHtml(str) {
