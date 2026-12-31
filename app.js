@@ -37,6 +37,177 @@
   }
 
   /* =========================
+     1B. WARM NEW YEAR FIREWORKS (Screen 1)
+     ========================= */
+  const Fireworks = (() => {
+    let canvas, ctx, rafId = null, running = false;
+    let w = 0, h = 0, dpr = 1;
+    let rockets = [];
+    let particles = [];
+    let launchTimer = 0;
+    const palette = ["#ffe4b5", "#fce5cf", "#ffcb88", "#f7b2a6", "#ffd6cc", "#fff2db"];
+
+    function resize() {
+      if (!canvas) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function launchRocket(targetX, targetY) {
+      const x = typeof targetX === "number" ? targetX : w * (0.12 + Math.random() * 0.76);
+      const startY = h + 10;
+      const peakY = typeof targetY === "number" ? targetY : h * (0.12 + Math.random() * 0.34);
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      rockets.push({
+        x,
+        y: startY,
+        vx: (Math.random() - 0.5) * 1.1,
+        vy: -(Math.sqrt(2 * 0.14 * Math.max(120, startY - peakY)) + Math.random() * 0.4),
+        peakY,
+        color,
+        trail: []
+      });
+    }
+
+    function explode(x, y, color) {
+      const count = 34 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const speed = 1.4 + Math.random() * 3.1;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.012,
+          size: 1.5 + Math.random() * 2,
+          color: Math.random() > 0.25 ? color : "#fff7e6",
+          gravity: 0.042
+        });
+      }
+      // Subtle glowing core flash
+      particles.push({
+        x, y, vx: 0, vy: 0,
+        alpha: 0.65, decay: 0.06,
+        size: 16, color, gravity: 0, isFlash: true
+      });
+    }
+
+    function step() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+
+      launchTimer--;
+      if (launchTimer <= 0 && rockets.length < 3) {
+        launchRocket();
+        launchTimer = 42 + Math.floor(Math.random() * 44);
+      }
+
+      // Rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 7) r.trail.shift();
+
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.14;
+
+        for (let t = 0; t < r.trail.length; t++) {
+          const p = r.trail[t];
+          ctx.globalAlpha = (t / r.trail.length) * 0.55;
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (r.vy >= -0.4 || r.y <= r.peakY) {
+          explode(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.982;
+        p.vy = p.vy * 0.982 + p.gravity;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.isFlash ? p.size * p.alpha : p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      rafId = requestAnimationFrame(step);
+    }
+
+    function init() {
+      canvas = document.getElementById("fireworksCanvas");
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      ctx = canvas.getContext("2d");
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Bonus: tap/click background on Screen 1 to launch an extra firework
+      document.addEventListener("pointerdown", (e) => {
+        if (!running) return;
+        if (e.target.closest("button, a, .receipt")) return;
+        launchRocket(e.clientX, Math.min(e.clientY, h * 0.65));
+      });
+    }
+
+    function start() {
+      if (!canvas || !ctx) return;
+      if (running) {
+        // Trigger a celebratory double burst on replay
+        launchRocket(w * 0.18, h * 0.22);
+        launchRocket(w * 0.82, h * 0.2);
+        return;
+      }
+      running = true;
+      canvas.classList.add("is-active");
+      rockets = [];
+      particles = [];
+      launchTimer = 28;
+      // Opening celebratory bursts flanking the receipt
+      setTimeout(() => running && launchRocket(w * 0.16, h * 0.22), 260);
+      setTimeout(() => running && launchRocket(w * 0.84, h * 0.18), 520);
+      step();
+    }
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      if (canvas) canvas.classList.remove("is-active");
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (ctx) ctx.clearRect(0, 0, w, h);
+    }
+
+    return { init, start, stop };
+  })();
+
+  /* =========================
      2. CRISP 4-SIDED SERRATED RECEIPT CLIP-PATH
      ========================= */
   function buildZigZagPolygon(width, height, tooth = 14, depth = 8, flatTop = false) {
@@ -185,6 +356,11 @@
     currentScreenId = targetId;
 
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (targetId === "screen-printer") {
+      Fireworks.start();
+    } else {
+      Fireworks.stop();
+    }
     requestAnimationFrame(() => {
       applySerratedEdges();
       if (targetId === "screen-letter" && !letterTyped) {
@@ -498,6 +674,8 @@
      ========================= */
   document.addEventListener("DOMContentLoaded", () => {
     initBokeh();
+    Fireworks.init();
+    Fireworks.start();
     populateContent();
     initCarouselControls();
     initMusicDeck();
