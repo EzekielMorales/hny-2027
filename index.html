@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@500;600;700&family=Lobster+Two:ital,wght@0,700;1,700&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient burgundy bokeh background -->
+  <div class="bokeh-layer" aria-hidden="true" id="bokehLayer"></div>
+
+  <main class="stage">
+    <!-- =========================
+         SCREEN 1 & 2: PRINTER RECEIPT
+         (Cover "happy new year" -> Intro Letter)
+         ========================= -->
+    <section class="screen screen--active" id="screen-printer" aria-label="New Year Receipt">
+      <div class="printer-unit">
+        <div class="printer-slot" aria-hidden="true">
+          <div class="printer-slot__inner"></div>
+        </div>
+
+        <div class="printer-clip">
+          <div class="receipt-shadow receipt-shadow--printer" id="printerReceiptWrap">
+            <article class="receipt receipt--printer" data-top-flat="true">
+              <!-- Phase 1: "happy new year" hand-lettered card -->
+              <div class="printer-pane printer-pane--active" id="pane-cover">
+                <div class="cover-art">
+                  <svg viewBox="0 0 320 265" class="hny-svg" role="img" aria-label="happy new year">
+                    <!-- Top sparkles -->
+                    <g fill="#5c131b">
+                      <path d="M160 12 L164 28 L180 32 L164 36 L160 52 L156 36 L140 32 L156 28 Z" />
+                      <line x1="138" y1="22" x2="128" y2="14" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
+                      <line x1="182" y1="22" x2="192" y2="14" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
+                      <line x1="132" y1="36" x2="119" y2="38" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
+                      <line x1="188" y1="36" x2="201" y2="38" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
+                      <line x1="145" y1="16" x2="141" y2="8" stroke="#5c131b" stroke-width="3" stroke-linecap="round" />
+                      <line x1="175" y1="16" x2="179" y2="8" stroke="#5c131b" stroke-width="3" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Left & Right bursts -->
+                    <g stroke="#5c131b" stroke-width="4.2" stroke-linecap="round">
+                      <line x1="42" y1="118" x2="22" y2="108" />
+                      <line x1="39" y1="130" x2="16" y2="132" />
+                      <line x1="44" y1="141" x2="27" y2="152" />
+
+                      <line x1="278" y1="118" x2="298" y2="108" />
+                      <line x1="281" y1="130" x2="304" y2="132" />
+                      <line x1="276" y1="141" x2="293" y2="152" />
+                    </g>
+
+                    <!-- Ornate lettering -->
+                    <text
+                      x="160"
+                      y="108"
+                      text-anchor="middle"
+                      font-family="'Lobster Two', 'Pacifico', cursive"
+                      font-size="68"
+                      font-style="italic"
+                      font-weight="700"
+                      fill="#5c131b"
+                      letter-spacing="-1"
+                    >happy</text>
+
+                    <text
+                      x="162"
+                      y="157"
+                      text-anchor="middle"
+                      font-family="'Lobster Two', 'Pacifico', cursive"
+                      font-size="56"
+                      font-style="italic"
+                      font-weight="700"
+                      fill="#5c131b"
+                      letter-spacing="-0.5"
+                    >new</text>
+
+                    <text
+                      x="160"
+                      y="207"
+                      text-anchor="middle"
+                      font-family="'Lobster Two', 'Pacifico', cursive"
+                      font-size="72"
+                      font-style="italic"
+                      font-weight="700"
+                      fill="#5c131b"
+                      letter-spacing="-1.5"
+                    >year</text>
+
+                    <!-- Bottom infinity swirl flourish -->
+                    <path
+                      d="M44 218
+                         C78 202, 118 228, 160 228
+                         C202 228, 240 202, 272 218
+                         C292 228, 276 248, 250 243
+                         C220 237, 192 222, 160 226
+                         C128 230, 100 248, 70 242
+                         C46 237, 34 224, 44 218 Z"
+                      fill="none"
+                      stroke="#5c131b"
+                      stroke-width="6.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M115 232 C136 244, 184 244, 205 232"
+                      fill="none"
+                      stroke="#5c131b"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+
+                <div class="receipt-footer">
+                  <button
+                    class="star-btn"
+                    id="btnToIntro"
+                    type="button"
+                    aria-label="Open New Year message"
+                  >
+                    <span class="star-btn__ring">
+                      <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                        <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Phase 2: "Happy Newyear My Love!" intro letter -->
+              <div class="printer-pane" id="pane-intro">
+                <header class="intro-header">
+                  <h1 class="script-title script-title--intro">
+                    <span id="introHeading1">Happy Newyear</span><br />
+                    <span id="introHeading2">My Love!</span>
+                  </h1>
+                </header>
+
+                <div class="typewriter-body" id="introBody" aria-live="polite"></div>
+
+                <div class="receipt-footer">
+                  <button
+                    class="star-btn"
+                    id="btnToHub"
+                    type="button"
+                    aria-label="Go to 2027 Gifts"
+                  >
+                    <span class="star-btn__ring">
+                      <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                        <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SCREEN 3: GIFTS 2027 HUB
+         ========================= -->
+    <section class="screen" id="screen-hub" aria-label="Gifts 2027 Menu">
+      <div class="receipt-shadow">
+        <article class="receipt receipt--hub">
+          <header class="hub-header">
+            <h1 class="hub-title" id="hubTitle">GIFTS</h1>
+            <p class="hub-subtitle" id="hubSubtitle">nothing new, still you</p>
+          </header>
+
+          <div class="hub-grid" role="navigation" aria-label="Gift chapters">
+            <button class="gift-tile" type="button" data-target="screen-wrapped" aria-label="Open Wrapped">
+              <span class="gift-tile__digit">2</span>
+            </button>
+            <button class="gift-tile" type="button" data-target="screen-highlights" aria-label="Open Highlights">
+              <span class="gift-tile__digit">0</span>
+            </button>
+            <button class="gift-tile" type="button" data-target="screen-bucket" aria-label="Open Bucket list">
+              <span class="gift-tile__digit">2</span>
+            </button>
+            <button class="gift-tile" type="button" data-target="screen-letter" aria-label="Open Letter and Song">
+              <span class="gift-tile__digit">7</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         SCREEN 4: WRAPPED (Tile 2 - Top Left)
+         ========================= -->
+    <section class="screen" id="screen-wrapped" aria-label="Wrapped 2026 Recap">
+      <div class="receipt-shadow">
+        <article class="receipt receipt--wrapped">
+          <header class="card-header">
+            <h1 class="script-title" id="wrappedTitle">Wrapped</h1>
+            <p class="ruled-subtitle">
+              <span class="ruled-subtitle__line"></span>
+              <span id="wrappedSubtitle">A little Recap and Stats of Last Year</span>
+              <span class="ruled-subtitle__line"></span>
+            </p>
+          </header>
+
+          <div class="wrapped-grid" id="wrappedStats"></div>
+
+          <div class="soundtrack-box">
+            <div class="soundtrack-box__header" id="soundtrackTitle">
+              OUR TOP THREE SOUNDTRACK OF THE YEAR 2026
+            </div>
+            <div class="soundtrack-box__body" id="soundtrackTracks"></div>
+          </div>
+
+          <div class="receipt-footer">
+            <button class="star-btn" type="button" data-back="screen-hub" aria-label="Back to Gifts">
+              <span class="star-btn__ring">
+                <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                  <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         SCREEN 5: HIGHLIGHTS (Tile 0 - Top Right)
+         ========================= -->
+    <section class="screen" id="screen-highlights" aria-label="Highlights Photo Carousel">
+      <div class="receipt-shadow">
+        <article class="receipt receipt--highlights">
+          <header class="card-header">
+            <h1 class="script-title" id="highlightsTitle">Highlights</h1>
+            <p class="ruled-subtitle">
+              <span class="ruled-subtitle__line"></span>
+              <span id="highlightsSubtitle">my favorite photos from 2026</span>
+              <span class="ruled-subtitle__line"></span>
+            </p>
+          </header>
+
+          <div class="carousel">
+            <button class="carousel-arrow carousel-arrow--prev" id="btnPrevSlide" type="button" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <figure class="polaroid-frame" id="polaroidTouch">
+              <div class="polaroid-frame__photo-wrap">
+                <img class="polaroid-frame__photo" id="slideImage" src="assets/photo-1.svg" alt="Highlight memory" />
+              </div>
+              <figcaption class="polaroid-frame__caption" id="slideCaption"></figcaption>
+            </figure>
+
+            <button class="carousel-arrow carousel-arrow--next" id="btnNextSlide" type="button" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slide pagination"></div>
+
+          <div class="receipt-footer">
+            <button class="star-btn" type="button" data-back="screen-hub" aria-label="Back to Gifts">
+              <span class="star-btn__ring">
+                <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                  <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         SCREEN 6: BUCKET LIST (Tile 2 - Bottom Left)
+         ========================= -->
+    <section class="screen" id="screen-bucket" aria-label="2027 Bucket List">
+      <div class="receipt-shadow">
+        <article class="receipt receipt--bucket">
+          <header class="card-header">
+            <h1 class="script-title" id="bucketTitle">Bucket list</h1>
+            <p class="ruled-subtitle">
+              <span class="ruled-subtitle__line"></span>
+              <span id="bucketSubtitle">Our shared goals this New Year</span>
+              <span class="ruled-subtitle__line"></span>
+            </p>
+          </header>
+
+          <ul class="bucket-list" id="bucketListContainer"></ul>
+
+          <div class="receipt-footer">
+            <button class="star-btn" type="button" data-back="screen-hub" aria-label="Back to Gifts">
+              <span class="star-btn__ring">
+                <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                  <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================
+         SCREEN 7: FINAL LETTER & SONG (Tile 7 - Bottom Right)
+         ========================= -->
+    <section class="screen screen--scrollable" id="screen-letter" aria-label="Final Letter and Song">
+      <div class="receipt-shadow">
+        <article class="receipt receipt--letter">
+          <header class="card-header card-header--letter">
+            <h1 class="script-title script-title--letter" id="letterTitle">Happy New year, My love!</h1>
+            <p class="letter-subtitle" id="letterSubtitle">play the song and read the letter</p>
+          </header>
+
+          <!-- Maroon player frame with YouTube embed & spinning vinyl -->
+          <div class="music-deck" id="musicDeck">
+            <div class="music-deck__vinyl-wrap" id="vinylToggle" role="button" tabindex="0" aria-label="Toggle vinyl animation">
+              <div class="vinyl-disc" id="vinylDisc">
+                <div class="vinyl-disc__grooves"></div>
+                <div class="vinyl-disc__sheen"></div>
+                <img class="vinyl-disc__label" id="vinylLabel" src="assets/vinyl-cover.svg" alt="Vinyl center label" />
+                <div class="vinyl-disc__hole"></div>
+              </div>
+            </div>
+
+            <div class="music-deck__player" id="playerBox">
+              <!-- Facade loads immediately; clicking plays real YouTube embed -->
+              <button class="yt-facade" id="ytFacade" type="button" aria-label="Play Bruno Major - Nothing">
+                <div class="yt-facade__top">
+                  <span class="yt-facade__badge">♪</span>
+                  <span class="yt-facade__meta">
+                    <strong id="songDisplayTitle">Bruno Major - Nothing</strong>
+                    <small>Tap to play song</small>
+                  </span>
+                </div>
+                <div class="yt-facade__center">
+                  <span class="yt-play-btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5L8 5.5z" fill="currentColor" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="yt-facade__bottom" id="songArtistTag">Bruno Major</div>
+              </button>
+              <div class="yt-iframe-slot" id="ytIframeSlot" hidden></div>
+            </div>
+          </div>
+
+          <div class="typewriter-body typewriter-body--letter" id="letterBody"></div>
+
+          <div class="letter-signature" id="letterSignature"></div>
+
+          <div class="receipt-footer">
+            <button class="star-btn" type="button" data-back="screen-hub" aria-label="Back to Gifts">
+              <span class="star-btn__ring">
+                <svg viewBox="0 0 24 24" class="star-btn__icon" aria-hidden="true">
+                  <path d="M12 2.2l2.9 6.08 6.69.92-4.88 4.68 1.2 6.65L12 17.34l-5.91 3.19 1.2-6.65-4.88-4.68 6.69-.92L12 2.2z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

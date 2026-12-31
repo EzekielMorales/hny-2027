@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f2f2"/>
+      <stop offset="50%" stop-color="#cfcfcf"/>
+      <stop offset="100%" stop-color="#9e9e9e"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#gw)"/>
+  <text x="100" y="34" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="22" fill="#111111" letter-spacing="-0.8">TheWeeknd</text>
+  <line x1="20" y1="42" x2="180" y2="42" stroke="#111111" stroke-width="1.2" opacity="0.4"/>
+  <!-- Minimalist black monochrome shadows -->
+  <rect x="26" y="64" width="148" height="112" fill="#242424" opacity="0.18"/>
+  <circle cx="72" cy="112" r="24" fill="#181818" opacity="0.78"/>
+  <circle cx="128" cy="108" r="20" fill="#2d2d2d" opacity="0.72"/>
+  <path d="M40 176 C48 138, 92 134, 102 176 Z" fill="#141414" opacity="0.82"/>
+  <path d="M98 176 C106 132, 152 136, 160 176 Z" fill="#222222" opacity="0.78"/>
+</svg>

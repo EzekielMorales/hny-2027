@@ -1,0 +1,120 @@
+/**
+ * New Year 2027 Interactive Gift — Editable Content Config
+ * Edit any text, stats, photo paths, songs, or bucket list items here.
+ */
+window.GIFT_CONFIG = {
+  // Screen 2: Intro letter (printed receipt)
+  intro: {
+    headingLine1: "Happy Newyear",
+    headingLine2: "My Love!",
+    paragraphs: [
+      "Before you open this, I just want to remind you how much you mean to me and how grateful I am for you. I put this together with so much love, hoping it brings a smile to your face as we welcome the new year.",
+      "Thank you for being my favorite person and making every day so special. I hope you love it as much as I love you."
+    ]
+  },
+
+  // Screen 3: Gifts Hub
+  hub: {
+    title: "GIFTS",
+    subtitle: "nothing new, still you"
+  },
+
+  // Screen 4: Wrapped (Top-left "2" tile)
+  wrapped: {
+    title: "Wrapped",
+    subtitle: "A little Recap and Stats of Last Year",
+    stats: [
+      { label: "BEEN TOGETHER FOR", value: "7 months" },
+      { label: "BEST CORE MEMORY TOGETHER", value: "Bangsaen Aquarium" },
+      { label: "WORD / PHRASE OF THE YEAR", value: '"luk na auan"' },
+      { label: "FAVORITE MOVIE IN THEATER TOGETHER", value: "Avengers: Doomsday" }
+    ],
+    soundtrackTitle: "OUR TOP THREE SOUNDTRACK OF THE YEAR 2026",
+    tracks: [
+      {
+        artist: "Daniel Caesar",
+        cover: "assets/cover-daniel.svg",
+        alt: "Daniel Caesar monochrome cover art"
+      },
+      {
+        artist: "Frank Ocean",
+        cover: "assets/cover-frank.svg",
+        alt: "Frank Ocean Blond monochrome cover art"
+      },
+      {
+        artist: "The Weeknd",
+        cover: "assets/cover-weeknd.svg",
+        alt: "The Weeknd monochrome cover art"
+      }
+    ]
+  },
+
+  // Screen 5: Highlights (Top-right "0" tile)
+  highlights: {
+    title: "Highlights",
+    subtitle: "my favorite photos from 2026",
+    slides: [
+      {
+        image: "assets/photo-1.svg",
+        caption: "Our latest photobooth photo, and also my favorite.",
+        alt: "Photobooth memory"
+      },
+      {
+        image: "assets/photo-2.svg",
+        caption: "This is one of my favorite fancy monthsary dates with you",
+        alt: "Fancy monthsary date"
+      },
+      {
+        image: "assets/photo-3.svg",
+        caption: "You surprised me with flowers on Girlfriend's Day.",
+        alt: "Flowers surprise on Girlfriend's Day"
+      },
+      {
+        image: "assets/photo-4.svg",
+        caption: "My first long ride with you",
+        alt: "First long ride together"
+      },
+      {
+        image: "assets/photo-5.svg",
+        caption: "Our most recent monthsary, which was in December",
+        alt: "December monthsary memory"
+      }
+    ]
+  },
+
+  // Screen 6: Bucket list (Bottom-left "2" tile)
+  bucketList: {
+    title: "Bucket list",
+    subtitle: "Our shared goals this New Year",
+    items: [
+      "Have a picnic with homemade food",
+      "Take a spontaneous weekend trip",
+      "Cook dinner together from scratch",
+      "Recreate our first date",
+      "Thrift outfits for each other",
+      "Hike and camp together",
+      "Travel to a new country",
+      "Attend live concerts together",
+      "Sneak out for a late night drive",
+      "Dine at a fancy restaurant"
+    ]
+  },
+
+  // Screen 7: Final Letter & Song (Bottom-right "7" tile)
+  letter: {
+    title: "Happy New year, My love!",
+    subtitle: "play the song and read the letter",
+    song: {
+      artist: "Bruno Major",
+      title: "Nothing",
+      youtubeId: "ucRVDoFkcxc",
+      vinylCover: "assets/vinyl-cover.svg"
+    },
+    paragraphs: [
+      "Happy New Year, my love. Looking back on this past year, I feel so lucky to have spent it with you. Even with the distance between us, you always find a way to make me feel close to you and deeply loved. Thank you for being my safe place, my favorite person to talk to, and the sweetest part of every single day.",
+      "As we step into 2027, my biggest wish is to make even more memories with you. I cannot wait for more late-night calls, more songs shared, and all the little moments we will get to experience together. No matter what this new year brings, I am just so happy that I get to face it with you by my side.",
+      "I am also so proud of everything you have done this year, and I will always be here cheering for you in everything you do next. I promise to keep loving you with my whole heart, through the good days and the hard ones. Here is to us, to a brighter year ahead, and to falling in love with you all over again every day. I love you so much."
+    ],
+    signature: "Love, Fatima May"
+  }
+};

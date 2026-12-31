@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c0b10"/>
+      <stop offset="65%" stop-color="#5e171d"/>
+      <stop offset="100%" stop-color="#8c3b3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg5)"/>
+  <!-- City lights & stars -->
+  <circle cx="72" cy="64" r="2.5" fill="#fce5cf"/>
+  <circle cx="144" cy="48" r="2" fill="#fce5cf"/>
+  <circle cx="288" cy="70" r="3" fill="#fce5cf"/>
+  <circle cx="332" cy="112" r="2" fill="#fce5cf"/>
+  <circle cx="108" cy="130" r="2" fill="#fce5cf" opacity="0.7"/>
+  <!-- Crescent moon -->
+  <path d="M294 64 A28 28 0 1 0 318 104 A22 22 0 1 1 294 64 Z" fill="#fce5cf"/>
+  <!-- Glowing waterfront reflection -->
+  <rect x="0" y="272" width="400" height="128" fill="#1e070a" opacity="0.55"/>
+  <ellipse cx="90" cy="296" rx="28" ry="4" fill="#f7c89a" opacity="0.45"/>
+  <ellipse cx="200" cy="310" rx="46" ry="5" fill="#fce5cf" opacity="0.38"/>
+  <ellipse cx="310" cy="294" rx="24" ry="4" fill="#f7c89a" opacity="0.4"/>
+  <!-- Couple hearts -->
+  <path d="M200 184 C188 164, 158 174, 158 198 C158 220, 200 244, 200 244 C200 244, 242 220, 242 198 C242 174, 212 164, 200 184 Z" fill="#fce5cf" opacity="0.92"/>
+  <text x="200" y="364" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#fce5cf" letter-spacing="2">DECEMBER · 05</text>
+</svg>
