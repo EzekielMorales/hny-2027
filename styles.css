@@ -43,8 +43,17 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 100svh;
   min-height: 100dvh;
-  padding: 20px 14px;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* =========================
@@ -632,10 +641,10 @@ body {
 
 .polaroid-frame {
   width: 100%;
-  max-width: 280px;
+  max-width: min(280px, calc(100% - 24px));
   background: var(--maroon);
   border-radius: 6px;
-  padding: 14px 14px 16px;
+  padding: 13px 13px 15px;
   box-shadow: 0 10px 20px rgba(64, 12, 16, 0.25);
   touch-action: pan-y;
 }
@@ -772,10 +781,10 @@ body {
   flex: 1;
   font-family: var(--font-mono);
   font-size: 10.6px;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: break-word;
+  padding: 2px 0;
 }
 
 .bucket-item__actions {
@@ -1053,25 +1062,145 @@ body {
 }
 
 /* =========================
-   RESPONSIVE POLISH
+   RESPONSIVE POLISH (MOBILE)
    ========================= */
-@media (max-width: 380px) {
+@media (max-width: 440px) {
   body {
-    padding: 14px 10px;
+    padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
-  .receipt {
+  .stage {
+    max-width: 100%;
+  }
+  .printer-clip {
+    width: 94%;
+  }
+  .receipt--printer {
+    min-height: 390px;
+    padding: 32px 22px 28px;
+  }
+  .printer-pane {
+    min-height: 330px;
+  }
+  .receipt--hub {
+    padding: 40px 22px 36px;
+  }
+  .hub-grid {
+    gap: 14px;
+    max-width: 264px;
+  }
+  .receipt--wrapped,
+  .receipt--highlights,
+  .receipt--bucket {
     padding: 30px 18px 24px;
   }
+  .receipt--letter {
+    padding: 28px 18px 26px;
+  }
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .carousel-arrow--prev {
+    left: -2px;
+  }
+  .carousel-arrow--next {
+    right: -2px;
+  }
+  .carousel-dots {
+    gap: 7px;
+  }
+  .carousel-dot {
+    width: 10px;
+    height: 10px;
+  }
+  .music-deck {
+    min-height: 138px;
+    padding: 8px;
+  }
+  .music-deck__player {
+    width: 77%;
+  }
+  .music-deck__vinyl-wrap {
+    width: 114px;
+    height: 114px;
+    right: -26px;
+  }
+  .music-deck.is-playing .music-deck__vinyl-wrap {
+    right: -14px;
+  }
+  .vinyl-disc__label {
+    width: 40px;
+    height: 40px;
+  }
+  .bucket-item {
+    padding: 7px 8px 7px 13px;
+  }
+  .bucket-btn {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .receipt {
+    padding: 28px 16px 22px;
+  }
   .hub-title {
-    font-size: 46px;
+    font-size: 44px;
+  }
+  .hub-subtitle {
+    font-size: 18px;
+  }
+  .hub-grid {
+    gap: 12px;
+    max-width: 236px;
   }
   .gift-tile__digit {
-    font-size: 56px;
+    font-size: 52px;
   }
   .script-title {
-    font-size: 40px;
+    font-size: 38px;
+  }
+  .script-title--intro {
+    font-size: 31px;
+  }
+  .script-title--letter {
+    font-size: 25px;
+  }
+  .ruled-subtitle {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .stat-card__header {
+    font-size: 7.8px;
+    padding: 6px 4px;
+  }
+  .stat-card__value {
+    font-size: 10.5px;
+    padding: 10px 6px;
+  }
+  .soundtrack-box__body {
+    gap: 6px;
+    padding: 0 8px 8px;
+  }
+  .track-card__artist {
+    font-size: 7.8px;
   }
   .bucket-item__text {
-    font-size: 10px;
+    font-size: 9.8px;
+  }
+  .typewriter-body {
+    font-size: 12.2px;
+  }
+  .typewriter-body--letter {
+    font-size: 11.4px;
+  }
+  .music-deck__vinyl-wrap {
+    width: 102px;
+    height: 102px;
+    right: -24px;
   }
 }
