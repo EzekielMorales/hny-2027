@@ -16,7 +16,7 @@ window.GIFT_CONFIG = {
   // Screen 3: Gifts Hub
   hub: {
     title: "GIFTS",
-    subtitle: "nothing new, still you"
+    subtitle: "nothing new, still you."
   },
 
   // Screen 4: Wrapped (Top-left "2" tile)

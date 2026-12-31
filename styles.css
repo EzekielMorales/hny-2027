@@ -406,7 +406,7 @@ button,
    SCREEN 3: GIFTS 2027 HUB
    ========================= */
 .receipt--hub {
-  padding: 46px 28px 42px;
+  padding: 50px 26px 46px;
 }
 
 .hub-header {
@@ -416,25 +416,30 @@ button,
 
 .hub-title {
   font-family: var(--font-display);
-  font-size: 52px;
-  line-height: 0.96;
-  color: var(--maroon);
-  letter-spacing: 2px;
+  font-size: 54px;
+  line-height: 0.9;
+  color: #65191c;
+  letter-spacing: 1px;
+  display: inline-block;
+  transform: scaleX(1.18);
+  text-shadow: 2px 3px 0 rgba(94, 23, 29, 0.2), 4px 5px 0 rgba(94, 23, 29, 0.08);
 }
 
 .hub-subtitle {
-  font-family: var(--font-sub);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--maroon-muted);
-  margin-top: 2px;
+  font-family: "La Belle Aurore", var(--font-sub);
+  font-size: 19px;
+  font-weight: 400;
+  color: #5b181b;
+  letter-spacing: 0.2px;
+  margin-top: 6px;
+  line-height: 1.2;
 }
 
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  max-width: 280px;
+  gap: 20px;
+  max-width: 282px;
   margin: 0 auto;
 }
 
@@ -442,17 +447,20 @@ button,
   appearance: none;
   border: none;
   aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  background: linear-gradient(155deg, #6b1d24 0%, #581219 100%);
-  color: var(--cream);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #7e2829 0%, #61181b 55%, #4d1013 100%);
+  color: #fae1ca;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 9px 18px rgba(74, 15, 20, 0.34), inset 0 1px 0 rgba(255, 224, 200, 0.14);
+  position: relative;
+  box-shadow:
+    5px 6px 0 rgba(108, 42, 42, 0.3),
+    9px 10px 0 rgba(108, 42, 42, 0.14);
   opacity: 0;
   transform: scale(0.75) translateY(12px);
-  transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease, background 0.2s ease;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
 }
 
 .screen--active .gift-tile {
@@ -472,19 +480,27 @@ button,
 }
 
 .gift-tile:hover {
-  transform: translateY(-4px) scale(1.04) !important;
-  box-shadow: 0 14px 24px rgba(74, 15, 20, 0.42);
+  transform: translate(-2px, -3px) scale(1.03) !important;
+  box-shadow:
+    7px 9px 0 rgba(108, 42, 42, 0.34),
+    12px 14px 0 rgba(108, 42, 42, 0.16);
+  filter: brightness(1.06);
 }
 
 .gift-tile:active {
-  transform: scale(0.95) !important;
+  transform: translate(3px, 4px) scale(0.97) !important;
+  box-shadow:
+    2px 2px 0 rgba(108, 42, 42, 0.32);
 }
 
 .gift-tile__digit {
   font-family: var(--font-display);
-  font-size: 64px;
+  font-size: 62px;
   line-height: 1;
   user-select: none;
+  display: inline-block;
+  transform: scaleX(1.32) scaleY(0.92);
+  text-shadow: 0 2px 0 rgba(48, 8, 10, 0.25);
 }
 
 /* =========================
