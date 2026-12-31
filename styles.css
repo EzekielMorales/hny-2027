@@ -406,7 +406,18 @@ button,
    SCREEN 3: GIFTS 2027 HUB
    ========================= */
 .receipt--hub {
-  padding: 50px 26px 46px;
+  padding: 46px 26px 28px;
+}
+
+.receipt-footer--hub {
+  margin-top: 24px;
+}
+
+.star-btn__icon[fill="none"] {
+  fill: none;
+  stroke: var(--cream);
+  width: 18px;
+  height: 18px;
 }
 
 .hub-header {

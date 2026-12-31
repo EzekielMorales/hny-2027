@@ -475,6 +475,22 @@
         showScreen(btn.dataset.back);
       });
     });
+
+    // Hub replay button -> Very first screen (happy new year printer receipt)
+    const btnBackToStart = document.getElementById("btnBackToStart");
+    if (btnBackToStart) {
+      btnBackToStart.addEventListener("click", () => {
+        document.getElementById("pane-intro").classList.remove("printer-pane--active");
+        document.getElementById("pane-cover").classList.add("printer-pane--active");
+        const printerWrap = document.getElementById("printerReceiptWrap");
+        if (printerWrap) {
+          printerWrap.style.animation = "none";
+          void printerWrap.offsetHeight;
+          printerWrap.style.animation = "";
+        }
+        showScreen("screen-printer");
+      });
+    }
   }
 
   /* =========================
