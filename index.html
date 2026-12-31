@@ -36,86 +36,99 @@
               <!-- Phase 1: "happy new year" hand-lettered card -->
               <div class="printer-pane printer-pane--active" id="pane-cover">
                 <div class="cover-art">
-                  <svg viewBox="0 0 320 265" class="hny-svg" role="img" aria-label="happy new year">
-                    <!-- Top sparkles -->
-                    <g fill="#5c131b">
-                      <path d="M160 12 L164 28 L180 32 L164 36 L160 52 L156 36 L140 32 L156 28 Z" />
-                      <line x1="138" y1="22" x2="128" y2="14" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
-                      <line x1="182" y1="22" x2="192" y2="14" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
-                      <line x1="132" y1="36" x2="119" y2="38" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
-                      <line x1="188" y1="36" x2="201" y2="38" stroke="#5c131b" stroke-width="4" stroke-linecap="round" />
-                      <line x1="145" y1="16" x2="141" y2="8" stroke="#5c131b" stroke-width="3" stroke-linecap="round" />
-                      <line x1="175" y1="16" x2="179" y2="8" stroke="#5c131b" stroke-width="3" stroke-linecap="round" />
+                  <svg viewBox="0 0 340 315" class="hny-svg" role="img" aria-label="happy new year">
+                    <!-- Top 4-point sparkle star + radiating tapered rays -->
+                    <g fill="#581118">
+                      <path d="M170 22 C172 34, 176 38, 188 40 C176 42, 172 46, 170 58 C168 46, 164 42, 152 40 C164 38, 168 34, 170 22 Z" />
+                      <!-- Radiating rays -->
+                      <rect x="168.2" y="2" width="3.6" height="16" rx="1.8" />
+                      <rect x="148" y="8" width="3.2" height="15" rx="1.6" transform="rotate(-28 149.6 15.5)" />
+                      <rect x="188.8" y="8" width="3.2" height="15" rx="1.6" transform="rotate(28 190.4 15.5)" />
+                      <rect x="131" y="21" width="3" height="13" rx="1.5" transform="rotate(-55 132.5 27.5)" />
+                      <rect x="206" y="21" width="3" height="13" rx="1.5" transform="rotate(55 207.5 27.5)" />
+                      <rect x="128" y="39" width="12" height="3" rx="1.5" transform="rotate(-14 134 40.5)" />
+                      <rect x="200" y="39" width="12" height="3" rx="1.5" transform="rotate(14 206 40.5)" />
                     </g>
 
-                    <!-- Left & Right bursts -->
-                    <g stroke="#5c131b" stroke-width="4.2" stroke-linecap="round">
-                      <line x1="42" y1="118" x2="22" y2="108" />
-                      <line x1="39" y1="130" x2="16" y2="132" />
-                      <line x1="44" y1="141" x2="27" y2="152" />
+                    <!-- Flowing decorative swash curving from right of "happy" -->
+                    <path
+                      d="M236 92 C258 66, 294 68, 292 98 C290 124, 260 128, 240 120"
+                      fill="none"
+                      stroke="#581118"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
 
-                      <line x1="278" y1="118" x2="298" y2="108" />
-                      <line x1="281" y1="130" x2="304" y2="132" />
-                      <line x1="276" y1="141" x2="293" y2="152" />
+                    <!-- Left & Right burst triplets flanking "new" -->
+                    <g fill="#581118">
+                      <rect x="34" y="138" width="24" height="4.2" rx="2.1" transform="rotate(24 46 140)" />
+                      <rect x="28" y="154" width="26" height="4.2" rx="2.1" transform="rotate(3 41 156)" />
+                      <rect x="37" y="170" width="22" height="4.2" rx="2.1" transform="rotate(-22 48 172)" />
+
+                      <rect x="282" y="138" width="24" height="4.2" rx="2.1" transform="rotate(-24 294 140)" />
+                      <rect x="286" y="154" width="26" height="4.2" rx="2.1" transform="rotate(-3 299 156)" />
+                      <rect x="281" y="170" width="22" height="4.2" rx="2.1" transform="rotate(22 292 172)" />
                     </g>
 
-                    <!-- Ornate lettering -->
+                    <!-- Calligraphic lettering: happy / new / year -->
                     <text
-                      x="160"
-                      y="108"
+                      x="166"
+                      y="118"
                       text-anchor="middle"
-                      font-family="'Lobster Two', 'Pacifico', cursive"
-                      font-size="68"
-                      font-style="italic"
-                      font-weight="700"
-                      fill="#5c131b"
-                      letter-spacing="-1"
+                      font-family="'Pacifico', 'Lobster Two', cursive"
+                      font-size="74"
+                      fill="#581118"
+                      letter-spacing="-1.5"
                     >happy</text>
 
                     <text
-                      x="162"
-                      y="157"
+                      x="170"
+                      y="174"
                       text-anchor="middle"
-                      font-family="'Lobster Two', 'Pacifico', cursive"
+                      font-family="'Pacifico', 'Lobster Two', cursive"
                       font-size="56"
-                      font-style="italic"
-                      font-weight="700"
-                      fill="#5c131b"
+                      fill="#581118"
                       letter-spacing="-0.5"
                     >new</text>
 
                     <text
-                      x="160"
-                      y="207"
+                      x="164"
+                      y="238"
                       text-anchor="middle"
-                      font-family="'Lobster Two', 'Pacifico', cursive"
-                      font-size="72"
-                      font-style="italic"
-                      font-weight="700"
-                      fill="#5c131b"
-                      letter-spacing="-1.5"
+                      font-family="'Pacifico', 'Lobster Two', cursive"
+                      font-size="78"
+                      fill="#581118"
+                      letter-spacing="-2"
                     >year</text>
 
-                    <!-- Bottom infinity swirl flourish -->
+                    <!-- Curl terminal extending off right of "r" in year -->
                     <path
-                      d="M44 218
-                         C78 202, 118 228, 160 228
-                         C202 228, 240 202, 272 218
-                         C292 228, 276 248, 250 243
-                         C220 237, 192 222, 160 226
-                         C128 230, 100 248, 70 242
-                         C46 237, 34 224, 44 218 Z"
+                      d="M250 226 C272 222, 286 210, 280 198 C275 190, 263 196, 267 205"
                       fill="none"
-                      stroke="#5c131b"
-                      stroke-width="6.5"
+                      stroke="#581118"
+                      stroke-width="4.8"
+                      stroke-linecap="round"
+                    />
+
+                    <!-- Elegant figure-8 / infinity flourish below "year" -->
+                    <path
+                      d="M72 262
+                         C98 242, 138 260, 168 274
+                         C198 288, 224 274, 212 260
+                         C200 246, 174 260, 152 276
+                         C126 296, 86 298, 70 282
+                         C60 272, 64 266, 72 262 Z"
+                      fill="none"
+                      stroke="#581118"
+                      stroke-width="5.2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     />
                     <path
-                      d="M115 232 C136 244, 184 244, 205 232"
+                      d="M168 274 C196 290, 226 294, 250 284"
                       fill="none"
-                      stroke="#5c131b"
-                      stroke-width="4"
+                      stroke="#581118"
+                      stroke-width="4.4"
                       stroke-linecap="round"
                     />
                   </svg>
